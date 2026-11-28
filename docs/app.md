@@ -54,6 +54,7 @@ Hoãn: Đóng thầu (năm đầu chưa dự thầu); Khách ngủ đông và B�
 ## Kỹ thuật
 
 - Cache Postgres, xóa và dựng lại từ Notion được.
+- Đợt 0 (A2, tag v0.2.0): bảng Postgres `users`, `user_roles`, `notion_cache` (khóa `(table_key, code)`, xóa mềm `deleted_at`), `sync_runs`. API Hono bind 127.0.0.1: `/health`, `/auth/login`, `/auth/me`, `/sync/status`, `/cache/:table`, `/cache/:table/:code`. Ma trận quyền đọc bảng và thứ tự kiểm 401 → 404 bảng → 403 quyền xem `reports/release_note.md` ở repo thucptd29/tci-bio_webapp-AI.
 - Nơi host: chưa có; giai đoạn đầu chạy trên máy của chủ, chọn nơi host sau (chủ 29/11).
 - Ghi Notion bằng token riêng của app, tra theo mã tự sinh, không bao giờ xóa trang; bản ghi đã khóa bị app chặn sửa.
 - Giai đoạn đầu chỉ 3 founder dùng; 6 phòng là vai, một người giữ nhiều vai. Đăng nhập email công ty, phân quyền theo vai trò (Giám đốc, Sales, Kho, Kế toán, Kỹ thuật).
